@@ -63,6 +63,12 @@ a{color:var(--accent)}
 .feature h3{margin:0 0 .2rem}.feature p{margin:.2rem 0 .8rem;color:var(--muted)}
 .zoom{display:block;cursor:zoom-in}
 .feature img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px}
+.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border);margin-bottom:1.2rem}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0;color:var(--muted);padding:.5rem .8rem;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--fg)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.gallery.js{gap:0}.js .feature h3{display:none}.js .feature:not(.on){display:none}
 pre,code{font-family:ui-monospace,Menlo,Consolas,monospace}
 pre{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 code{background:var(--panel);padding:.1rem .3rem;border-radius:4px}
@@ -109,23 +115,13 @@ dialog#lb::backdrop{background:#000}
 
 <!-- Features and Install mirror README.md; update both together. -->
 <h2 id="features">Features</h2>
-<div class="gallery">
-<section class="feature">
+<div class="gallery" id="fgroups">
+<section class="feature" data-tab="Graph">
 <div class="ft"><h3>Commit graph</h3>
 <p>A real commit graph that scrolls and searches through 100k+ commits, with branches and tags drawn on the history.</p></div>
-<a class="zoom" href="media/features/default.png" title="Click to enlarge"><img src="media/features/default.png" width="1464" height="944" alt="Gitunia commit graph with branch and tag labels beside the history list" loading="lazy"></a>
+<a class="zoom" href="media/features/default.png" title="Click to enlarge"><img src="media/features/default.png" width="1656" height="1144" alt="Gitunia commit graph with branch and tag labels beside the history list" loading="lazy"></a>
 </section>
-<section class="feature">
-<div class="ft"><h3>Tabs and repository picker</h3>
-<p>A standalone multi-repository client: open repositories in tabs, pick them with the repository picker and get your session back on the next start.</p></div>
-<a class="zoom" href="media/features/opener.png" title="Click to enlarge"><img src="media/features/opener.png" width="1464" height="944" alt="Five repository tabs on top and the repository picker listing open, pinned and recent repositories" loading="lazy"></a>
-</section>
-<section class="feature">
-<div class="ft"><h3>Help screen</h3>
-<p>Press ? to see the keys of the current view, with a filter to find a key fast.</p></div>
-<a class="zoom" href="media/features/help.png" title="Click to enlarge"><img src="media/features/help.png" width="1464" height="944" alt="Help screen listing the keys of the current view" loading="lazy"></a>
-</section>
-<section class="feature">
+<section class="feature" data-tab="Staging">
 <div class="ft"><h3>Staging and commits</h3>
 <p>Stage files, hunks and single lines, then commit or amend, with the message box in the same view.</p></div>
 <a class="zoom" href="media/features/working-commit.png" title="Click to enlarge"><img src="media/features/working-commit.png" width="1464" height="944" alt="Changes view with unstaged and staged files, a diff and a commit message being written" loading="lazy"></a>
@@ -135,32 +131,37 @@ dialog#lb::backdrop{background:#000}
 <p>Unified and side-by-side diffs, also between any two commits.</p></div>
 <a class="zoom" href="media/features/split.png" title="Click to enlarge"><img src="media/features/split.png" width="1944" height="944" alt="Side-by-side diff of a commit next to the graph" loading="lazy"></a>
 </section>
-<section class="feature">
-<div class="ft"><h3>Worktrees</h3>
-<p>Worktrees are a first-class view next to branches: see which branch each one has checked out, switch to one or open it in its own tab.</p></div>
-<a class="zoom" href="media/features/worktrees.png" title="Click to enlarge"><img src="media/features/worktrees.png" width="1464" height="944" alt="Wide sidebar listing three linked worktrees with their branches and the worktree actions menu" loading="lazy"></a>
+<section class="feature" data-tab="Rebase">
+<div class="ft"><h3>Interactive rebase</h3>
+<p>Edit the commits of an interactive rebase in a dedicated editor: squash, reword or drop.</p></div>
+<a class="zoom" href="media/features/rebase-editor.png" title="Click to enlarge"><img src="media/features/rebase-editor.png" width="1464" height="944" alt="Interactive rebase editor listing commits with their actions" loading="lazy"></a>
 </section>
-<section class="feature">
-<div class="ft"><h3>Stashes</h3>
-<p>Stashes are a first-class view in the sidebar.</p></div>
-<a class="zoom" href="media/features/stash.png" title="Click to enlarge"><img src="media/features/stash.png" width="1464" height="944" alt="Stashes section of the sidebar with a stash and its files" loading="lazy"></a>
-</section>
-<section class="feature">
+<section class="feature" data-tab="Conflicts">
 <div class="ft"><h3>3-way conflict editor</h3>
 <p>Resolve merge conflicts in a 3-way editor: base, ours and theirs above, the result below.</p></div>
 <a class="zoom" href="media/features/conflict-editor.png" title="Click to enlarge"><img src="media/features/conflict-editor.png" width="1464" height="944" alt="Conflict editor with base, ours and theirs panes above the result pane" loading="lazy"></a>
 </section>
 <section class="feature">
-<div class="ft"><h3>Interactive rebase</h3>
-<p>Edit the commits of an interactive rebase in a dedicated editor: squash, reword or drop.</p></div>
-<a class="zoom" href="media/features/rebase-editor.png" title="Click to enlarge"><img src="media/features/rebase-editor.png" width="1464" height="944" alt="Interactive rebase editor listing commits with their actions" loading="lazy"></a>
+<div class="ft"><h3>Worktrees</h3>
+<p>Worktrees are a first-class view next to branches: see which branch each one has checked out, switch to one or open it in its own tab.</p></div>
+<a class="zoom" href="media/features/worktrees.png" title="Click to enlarge"><img src="media/features/worktrees.png" width="1464" height="944" alt="Wide sidebar listing three linked worktrees with their branches and the worktree actions menu" loading="lazy"></a>
 </section>
-<section class="feature">
+<section class="feature" data-tab="Reflog">
 <div class="ft"><h3>Reflog and undo</h3>
 <p>The reflog browser is the undo path for destructive actions: pick an earlier state and reset or branch from it.</p></div>
 <a class="zoom" href="media/features/reflog.png" title="Click to enlarge"><img src="media/features/reflog.png" width="1464" height="944" alt="Reflog list of HEAD with the keys to reset, branch or check out" loading="lazy"></a>
 </section>
-<section class="feature">
+<section class="feature" data-tab="Tabs">
+<div class="ft"><h3>Tabs and repository picker</h3>
+<p>A standalone multi-repository client: open repositories in tabs, pick them with the repository picker and get your session back on the next start.</p></div>
+<a class="zoom" href="media/features/opener.png" title="Click to enlarge"><img src="media/features/opener.png" width="1464" height="944" alt="Five repository tabs on top and the repository picker listing open, pinned and recent repositories" loading="lazy"></a>
+</section>
+<section class="feature" data-tab="Themes">
+<div class="ft"><h3>Themes and settings</h3>
+<p>Catppuccin, Tokyo Night, Gruvbox and more, light and dark, chosen in the settings screen. The cursor previews a theme, Enter keeps it, Esc restores the old one.</p></div>
+<a class="zoom" href="media/features/themes.png" title="Click to enlarge"><img src="media/features/themes.png" width="1176" height="744" alt="Settings screen listing the built-in themes" loading="lazy"></a>
+</section>
+<section class="feature" data-tab="Palette">
 <div class="ft"><h3>Command palette</h3>
 <p>Press : to search every command by name, with its key shown next to it. Keys are configurable and mouse support is full.</p></div>
 <a class="zoom" href="media/features/palette.png" title="Click to enlarge"><img src="media/features/palette.png" width="1464" height="944" alt="Command palette listing commands over the commit graph" loading="lazy"></a>
@@ -216,6 +217,16 @@ gitunia ~/Projects/foo  # open a repository (any subfolder works)</code></pre>
 <footer>MIT License. No analytics, no cookies.</footer>
 </main>
 <dialog id="lb" aria-label="Screenshot"><button class="close" type="button" aria-label="Close">Close (Esc)</button><div class="hint">Click the image to switch between fit and full size</div><div class="box"><img alt=""></div></dialog>
+<script>
+(function(){var root=document.getElementById("fgroups");if(!root)return;root.classList.add("js");
+var fs=[].slice.call(root.querySelectorAll(".feature")),btns=[],cur=0;
+var l=document.createElement("div");l.className="tabs";l.setAttribute("role","tablist");l.setAttribute("aria-label","Features");
+function pick(i,focus){cur=i;fs.forEach(function(f,j){f.classList.toggle("on",j===i)});btns.forEach(function(b,j){b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});if(focus)btns[i].focus();btns[i].scrollIntoView({block:"nearest",inline:"nearest"})}
+fs.forEach(function(f,i){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=f.dataset.tab||f.querySelector("h3").textContent;b.addEventListener("click",function(){pick(i)});l.appendChild(b);btns.push(b)});
+l.addEventListener("keydown",function(e){var n=e.key==="ArrowRight"?cur+1:e.key==="ArrowLeft"?cur-1:e.key==="Home"?0:e.key==="End"?fs.length-1:-1;if(n<0)return;e.preventDefault();pick((n+fs.length)%fs.length,true)});
+root.insertBefore(l,root.firstChild);pick(0);
+})();
+</script>
 <script>
 (function(){var b=document.getElementById("theme-toggle"),r=document.documentElement;if(!b)return;
 function cur(){var t=r.getAttribute("data-theme");return t||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark")}
