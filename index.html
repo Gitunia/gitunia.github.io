@@ -227,7 +227,7 @@ dialog#lb::backdrop{background:#000}
 <li>Needs Git 2.43+</li>
 <li>Free, MIT license</li>
 </ul>
-<p class="keys" aria-label="A few default keys"><span><kbd>j</kbd><kbd>k</kbd>move</span> <span><kbd>Enter</kbd>open</span> <span><kbd>:</kbd>commands</span> <span><kbd>?</kbd>keys of this view</span> <span><kbd>q</kbd>quit</span></p>
+<p class="keys" aria-label="A few default keys"><span><kbd>j</kbd><kbd>k</kbd><kbd>↓</kbd><kbd>↑</kbd>move</span> <span><kbd>Enter</kbd>open</span> <span><kbd>:</kbd>commands</span> <span><kbd>?</kbd>help</span> <span><kbd>q</kbd>quit</span></p>
 <p class="cta commit">
 <a class="primary" href="#install">Install</a>
 <a href="https://github.com/Aleksanderis/Gitunia"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Source on GitHub</a>
@@ -240,10 +240,20 @@ dialog#lb::backdrop{background:#000}
 <section class="band alt"><div class="wrap">
 <h2 id="features" class="commit">Features</h2>
 <div class="gallery" id="fgroups">
+<section class="feature" data-tab="Easy to start">
+<div class="ft"><h3>Easy to start</h3>
+<p>You do not need to know the keys. Press ? for this short list of the basics, with all keys one step further, or : to find any command by name. While you work, the bar at the bottom shows the keys you can use right now. Arrow keys work wherever h/j/k/l do.</p></div>
+<a class="zoom" href="media/features/basics.png" title="Click to enlarge"><img src="media/features/basics.png" width="1464" height="944" alt="Short list of basic keys over the commit graph: move, open, switch pane, search, help and quit" loading="lazy"></a>
+</section>
+<section class="feature" data-tab="Key menu">
+<div class="ft"><h3>Key menu</h3>
+<p>Press &lt;space&gt; to see what can follow: every next key is listed with what it does.</p></div>
+<a class="zoom" href="media/features/key-menu.png" title="Click to enlarge"><img src="media/features/key-menu.png" width="1464" height="944" alt="Menu opened with the space key, listing the next keys and what each one does" loading="lazy"></a>
+</section>
 <section class="feature" data-tab="Graph">
 <div class="ft"><h3>Commit graph</h3>
 <p>A real commit graph that scrolls and searches through 100k+ commits, with branches and tags drawn on the history.</p></div>
-<a class="zoom" href="media/features/default.png" title="Click to enlarge"><img src="media/features/default.png" width="1656" height="1144" alt="Gitunia commit graph with branch and tag labels beside the history list" loading="lazy"></a>
+<a class="zoom" href="media/features/default.png" title="Click to enlarge"><img src="media/features/default.png" width="1464" height="944" alt="Gitunia commit graph with branch and tag labels beside the history list" loading="lazy"></a>
 </section>
 <section class="feature" data-tab="Staging">
 <div class="ft"><h3>Staging and commits</h3>
@@ -262,7 +272,7 @@ dialog#lb::backdrop{background:#000}
 </section>
 <section class="feature" data-tab="Conflicts">
 <div class="ft"><h3>3-way conflict editor</h3>
-<p>Resolve merge conflicts in a 3-way editor: base, ours and theirs above, the result below.</p></div>
+<p>A merge or rebase that stops on conflicts shows <code>! Conflicts in N files</code> on top of the commit graph. Open that row and resolve in a 3-way editor: base, ours and theirs above, the result below.</p></div>
 <a class="zoom" href="media/features/conflict-editor.png" title="Click to enlarge"><img src="media/features/conflict-editor.png" width="1464" height="944" alt="Conflict editor with base, ours and theirs panes above the result pane" loading="lazy"></a>
 </section>
 <section class="feature">
@@ -309,6 +319,7 @@ dialog#lb::backdrop{background:#000}
 <li>Blame view: who last changed each line of a file, at a commit or in the working tree</li>
 <li><code>gitunia update</code> updates itself from the latest release (checksum-verified) or prints the package manager's command</li>
 <li>Command palette, configurable vim-style keys and full mouse support</li>
+<li>Arrow keys work wherever <code>h/j/k/l</code> do</li>
 <li>Follows your terminal's colour theme, or pick Catppuccin, Tokyo Night, Gruvbox and more, light and dark, in the settings screen</li>
 <li>Select and copy exactly the text you want from a diff, by character or by line, also over ssh</li>
 </ul>
@@ -362,7 +373,7 @@ dialog#lb::backdrop{background:#000}
 <h2 id="quick-start" class="commit">Quick start</h2>
 <pre><code>gitunia                 # restore last session, or open the picker
 gitunia ~/Projects/foo  # open a repository (any subfolder works)</code></pre>
-<p>In the picker type to filter or type a path. <code>Enter</code> opens it in a tab. <code>?</code> shows the keys of the current view, <code>:</code> opens the command palette, <code>q</code> quits.</p>
+<p>In the picker type to filter or type a path. <code>Enter</code> opens it in a tab. <code>?</code> shows the basic keys, <code>:</code> opens the command palette, <code>q</code> quits. Arrow keys work wherever <code>h/j/k/l</code> do.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
